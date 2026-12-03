@@ -1,6 +1,6 @@
 # G3: says "uncertain" instead of guessing when the model has too little evidence (REQ-5, Trustworthy AI).
 
-def decide_with_abstention(probs: dict, known_words: int, threshold=0.70, min_known_words=2):
+def decide_with_abstention(probs: dict, known_words: int, threshold=0.75, min_known_words=2):
 
     label = max(probs, key=probs.get)
     conf = float(probs[label])
