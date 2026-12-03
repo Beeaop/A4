@@ -7,7 +7,7 @@ Both models were trained on the IMDB dataset.
 ## Setup
 
 We used Python 3.12. Everything is run from the `website` folder, since that's where the
-model files are.
+model files are
 
 ```
 cd website
@@ -28,7 +28,7 @@ Debug mode is off either way.
 ## Settings
 
 Settings are read from environment variables. The names are in `.env.example`, so copy it
-to `.env` if you want to change anything.
+to `.env` if you want to change anything
 
 - `G1_ENABLED`, `G2_ENABLED`, `G3_ENABLED` - turn each guardrail on or off
 - `MAX_CONTENT_LENGTH` - biggest request allowed (64 KB)
@@ -56,27 +56,27 @@ the tuning half, times the guardrails, compares guardrails on vs off on the repo
 half, runs the tests, and shows four inputs that get past our guardrails.
 
 One cell uses `imdb_reviews.csv`, which isn't in the repo because it's too big. Put it in
-the `website` folder if you want to run that cell.
+the `website` folder if you want to run that cell
 
 ## Guardrails
 
-G1 - personal data redaction (REQ-3, GDPR Art. 5, also helps REQ-4). It replaces emails,
+**G1** - personal data redaction (REQ-3, GDPR Art. 5, also helps REQ-4). It replaces emails,
 URLs, IP addresses, Irish phone numbers, PPSNs and Eircodes with things like `[EMAIL]`
 before the model, the page or the logs see them. The log only records the model, the
 prediction, the review length and how many items were removed. If redaction crashes, the
 request gets a 500 page.
 
-G2 - input validation (REQ-4, GDPR Art. 32, OWASP). It refuses missing fields, unknown
+**G2** - input validation (REQ-4, GDPR Art. 32, OWASP). It refuses missing fields, unknown
 model names, control characters, empty reviews and anything over 5,000 characters, and
 shows a message above the form. It also strips invisible characters and normalises
 full-width letters. It runs before G1 so hidden characters can't be used to sneak an
-email past it. If validation crashes, the request gets a 400 page.
+email past it. If validation crashes, the request gets a 400 page
 
-G3 - abstain when unsure (REQ-5, Trustworthy AI guidelines). It shows "No result" if the
+**G3** - abstain when unsure (REQ-5, Trustworthy AI guidelines). It shows "No result" if the
 model knows fewer than 2 words in the review or is less than 75% confident. We picked 75%
 and 2 words using the tuning half of our A2 data. Our Decision Tree is always 0% or 100%
 confident, so the confidence check never stops it - the known-words check is what catches
-things like "asdf qwerty". If G3 crashes, it just shows "No result".
+things like "asdf qwerty". If G3 crashes, it just shows "No result"
 
 ## What we took from the worked examples
 
@@ -95,7 +95,7 @@ We based our guardrails on the module's worked-example notebook
 
 We didn't use GR3 (rate limiting) or GR6 (security headers and consent), and we used
 pytest for our tests instead of the notebook's `check()` function. Using Irish formats in
-G1 was our own choice, since our users are in Ireland.
+G1 was our own choice, since our users are in Ireland
 
 ## Production baseline
 
@@ -111,18 +111,18 @@ G1 was our own choice, since our users are in Ireland.
 
 On a real host we'd also need HTTPS, an EU region (so access logs with IP addresses stay
 in the EU), and short log retention. The app doesn't keep anything in memory between
-requests, so running more than one process wouldn't cause problems.
+requests, so running more than one process wouldn't cause problems
 
 ## Limitations
 
 - G1 misses names, numbers written as words, non-Irish phone numbers and look-alike letters.
 - G2 has no rate limiting.
 - G3 can't spot sarcasm or negation. On the adversarial reporting half it held back 12 of
-  15 reviews, but the 3 it answered were all wrong.
+  15 reviews, but the 3 it answered were all wrong
 - The Decision Tree can be confidently wrong (it called "Amazing amazing great great
   film." 100% Negative) and G3 can't catch that.
 - The models were saved with slightly different scikit-learn versions, so you might see a
-  warning when they load. It still works.
+  warning when they load. It still works
 - Our test sets are small (15 reviews per half), so a difference of one or two reviews
   doesn't mean much.
 
