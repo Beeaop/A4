@@ -4,6 +4,15 @@ This is our A3 sentiment app with three guardrails added. You type a movie revie
 Naive Bayes or Decision Tree, and it tells you if the review is positive or negative.
 Both models were trained on the IMDB dataset.
 
+
+# Git contributers 
+This is pair work by Joy Pierotti and Sarah Fitzgerald. We developed it together in a shared GitHub repository (https://github.com/Beeaop/A4) and mirrored it to GitLab, so the original commit history (authors, dates and messages) is kept.
+
+| Name | GitHub username |
+|---|---|---|
+| Joy Pierotti | Beeaop | 
+| Sarah Fitzgerald | sarahfitzgerald7-star | 
+
 ## Setup
 
 We used Python 3.12. Everything is run from the `website` folder, since that's where the
